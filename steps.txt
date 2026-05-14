@@ -1,0 +1,64 @@
+1. Setup: Installation
+To get started, you need to install Docker Desktop. It includes everything you need (Docker Engine, CLI, and a GUI).
+
+Step 1: Download Docker Desktop from docker.com.
+
+Step 2: Run the installer. On Windows, ensure the WSL 2 backend option is checked (it usually is by default).
+
+Step 3: Restart your computer.
+
+Step 4: Open the Docker Desktop app and wait for the "Engine" to start (the little whale icon in your taskbar should turn green).
+
+2. Explanation: What is a Container?
+Think of a Container like a "shipping crate." Inside this crate, you put your code, the server, and all the settings it needs to run.
+
+The Image: This is the "blueprint" or "recipe" (like a frozen pizza).
+
+The Container: This is the "running instance" (the pizza after it's been cooked and is ready to eat).
+
+3. The Code: Creating Your First Environment
+We will take your dashboard from Assignment 1a and "containerize" it using Nginx (a very popular, lightweight web server).
+
+Create a new folder and add these two files:
+
+File 1: index.html
+(Just a simple placeholder for testing)
+
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>My Dockerized Dashboard</h1>
+    <p>This is running inside a Docker container!</p>
+</body>
+</html>
+
+File 2: Dockerfile
+(A Dockerfile is a text document that contains all the commands to build an image. No file extension needed.)
+
+# Step 1: Use an existing "image" as a base (Nginx server)
+FROM nginx:alpine
+
+# Step 2: Copy your HTML file into the container's web folder
+COPY index.html /usr/share/nginx/html/index.html
+
+# Step 3: Expose port 80 (standard web port)
+EXPOSE 80
+
+4. Execution: Build and Run
+Open your terminal inside that folder and run these two simple commands:
+
+Build the Image:
+
+docker build -t my-dashboard .
+
+(The -t gives it a name, and the . tells Docker to look for the Dockerfile in the current folder.)
+
+Run the Container:
+
+docker run -d -p 8080:80 my-dashboard
+
+-d: Runs it in the background (detached).
+
+-p 8080:80: Maps your computer's Port 8080 to the container's Port 80.
+
+Check it out: Open your browser and go to http://localhost:8080. You should see your page!
